@@ -1,0 +1,337 @@
+/* productos.css */
+
+/* 🔹 Reset y fuentes */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f6fa;
+  color: #2f3640;
+}
+
+h3, h4 {
+  font-weight: 600;
+}
+
+/* 🔹 Card principal */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+  padding: 30px;
+  margin: 20px auto;
+  max-width: 1200px;
+  transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 35px rgba(0,0,0,0.15);
+}
+
+/* 🔹 Botones */
+.btn {
+  padding: 10px 20px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #0097e6;
+  color: white;
+}
+.btn-primary:hover {
+  background-color: #00a8ff;
+  transform: scale(1.05);
+}
+
+.btn-warning {
+  background-color: #fbc531;
+  color: #2f3640;
+}
+.btn-warning:hover {
+  background-color: #f9ca24;
+  transform: scale(1.05);
+}
+
+.btn-danger {
+  background-color: #e84118;
+  color: white;
+}
+.btn-danger:hover {
+  background-color: #c23616;
+  transform: scale(1.05);
+}
+
+.btn-secondary {
+  background-color: #7f8fa6;
+  color: white;
+}
+.btn-secondary:hover {
+  background-color: #718093;
+  transform: scale(1.05);
+}
+
+/* 🔹 Tabla */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: center;
+}
+
+thead {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+tbody tr {
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+tbody tr:hover {
+  background-color: #f1f2f6;
+  transform: scale(1.01);
+}
+
+tbody tr.table-primary {
+  background-color: #dcdde1;
+}
+
+/* 🔹 Imágenes de producto */
+td img {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+td img:hover {
+  transform: scale(1.2);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* 🔹 Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.modal-dialog {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 30px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dcdde1;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-close:hover {
+  color: #e84118;
+  transform: scale(1.2);
+}
+
+.modal-body {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-body input,
+.modal-body textarea {
+  padding: 8px 12px;
+  border: 1px solid #dcdde1;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.modal-body input:focus,
+.modal-body textarea:focus {
+  outline: none;
+  border-color: #0097e6;
+  box-shadow: 0 0 5px rgba(0,151,230,0.5);
+}
+
+.modal-body img {
+  border-radius: 8px;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.modal-body img:hover {
+  transform: scale(1.1);
+}
+
+/* 🔹 Modal footer */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* 🔹 Animaciones para botones dentro del modal */
+.modal-footer button {
+  transition: all 0.3s ease;
+}
+
+.modal-footer button:hover {
+  transform: scale(1.05);
+}
+
+/* 🔹 Botonera superior */
+.btn-group button {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+/* 🔹 Scroll en tablas largas */
+table tbody {
+  display: block;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+table thead,
+table tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* 🔹 Tooltip simple */
+td[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  background: #2f3640;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  top: -25px;
+  white-space: nowrap;
+  z-index: 10;
+  opacity: 0.9;
+}
+
+/* 🔹 Input file personalizado */
+input[type="file"] {
+  cursor: pointer;
+  border: 1px dashed #dcdde1;
+  padding: 6px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+input[type="file"]:hover {
+  border-color: #0097e6;
+  background-color: #f1f2f6;
+}
+
+/* 🔹 Animación pulsante para agregar */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.btn-primary {
+  animation: pulse 2s infinite;
+}
+
+/* 🔹 Footer modal sombra */
+.modal-dialog::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -10px;
+  height: 10px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 0 0 12px 12px;
+}
+
+/* 🔹 Hover filas alternas */
+tbody tr:nth-child(even):hover {
+  background-color: #f5f6fa;
+}
+
+tbody tr:nth-child(odd):hover {
+  background-color: #e1e4ea;
+}
+
+/* 🔹 Animación de fade-in para tabla */
+table tbody tr {
+  opacity: 0;
+  animation: rowFadeIn 0.5s forwards;
+}
+
+@keyframes rowFadeIn {
+  to { opacity: 1; }
+}
+
+/* 🔹 Gradientes de header */
+thead th {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+}
+
+/* 🔹 Scroll personalizado */
+table tbody::-webkit-scrollbar {
+  width: 10px;
+}
+
+table tbody::-webkit-scrollbar-thumb {
+  background-color: #0097e6;
+  border-radius: 5px;
+}
